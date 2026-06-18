@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily backup run of Unsloth Studio ROCm libhsa fix
+Documentation=https://github.com/yourname/unsloth-rocm-libhsa-fix
+
+[Timer]
+# Run once a day as a belt-and-suspenders backup to the path unit.
+# In practice it is a no-op when the symlink is already in place.
+OnCalendar=daily
+AccuracySec=1h
+Persistent=true
+Unit=fix-unsloth-libhsa.service
+
+[Install]
+WantedBy=timers.target

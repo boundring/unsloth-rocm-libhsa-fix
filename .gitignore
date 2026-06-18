@@ -1,0 +1,31 @@
+# Build outputs
+*.o
+*.a
+*.so
+*.so.*
+build/
+dist/
+*.egg-info/
+
+# Editor / IDE
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+*~
+
+# Logs
+*.log
+core.*
+core
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv_*/
+
+# Test artifacts
+.cache/
+test-results/

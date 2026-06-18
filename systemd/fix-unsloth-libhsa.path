@@ -1,0 +1,22 @@
+[Unit]
+Description=Watch Unsloth llama.cpp bundled HSA runtime for update clobbering
+Documentation=https://github.com/yourname/unsloth-rocm-libhsa-fix
+After=default.target
+
+[Path]
+# Fire when an update replaces the symlink with a bundled regular file
+# or rewrites any sibling .so in the same directory. The service is
+# idempotent and safe to run repeatedly.
+#
+# PathChanged on the parent directory catches the unlink-then-recreate
+# pattern that prebuilt installers use (tar extract, atomic rename,
+# etc). PathModified on the file itself was tried first and proved
+# brittle: inotify's watch is bound to the inode of the old symlink
+# and gets detached when the installer unlinks it, so the new regular
+# file is never observed.
+PathChanged=%h/.unsloth/llama.cpp/build/bin
+# Also catch installer rewrites of the launcher config.
+PathModified=%h/.local/share/unsloth/studio.conf
+
+[Install]
+WantedBy=default.target

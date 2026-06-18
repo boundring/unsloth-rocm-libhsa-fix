@@ -1,0 +1,8 @@
+[Unit]
+Description=Re-apply Unsloth Studio ROCm libhsa symlink fix
+Documentation=https://github.com/yourname/unsloth-rocm-libhsa-fix
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/fix-unsloth-libhsa.sh
