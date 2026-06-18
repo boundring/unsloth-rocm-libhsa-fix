@@ -1,6 +1,6 @@
 [Unit]
 Description=Watch Unsloth llama.cpp bundled HSA runtime for update clobbering
-Documentation=https://github.com/yourname/unsloth-rocm-libhsa-fix
+Documentation=https://github.com/boundring/unsloth-rocm-libhsa-fix
 After=default.target
 
 [Path]

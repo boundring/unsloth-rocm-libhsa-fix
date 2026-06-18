@@ -49,7 +49,7 @@ chosen over alternatives.
 ## Quick start
 
 ```sh
-git clone https://github.com/yourname/unsloth-rocm-libhsa-fix.git
+git clone https://github.com/boundring/unsloth-rocm-libhsa-fix.git
 cd unsloth-rocm-libhsa-fix
 ./install.sh
 ```
