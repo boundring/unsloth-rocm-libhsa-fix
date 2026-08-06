@@ -1,5 +1,14 @@
 # unsloth-rocm-libhsa-fix
 
+> **ARCHIVED 2026-08-06 — upstream fixed. This workaround is no longer needed.**
+>
+> Unsloth Studio now sets `LD_LIBRARY_PATH=/opt/rocm/lib:...` ahead of the
+> bundled `llama.cpp/build/bin` dir (verified 2026-08-06 on CachyOS + RX 7900
+> XT, prebuilt `b10265`, system `hsa-rocr 7.2.4`). A live `llama-server`
+> loads `/opt/rocm/lib/libhsa-runtime64.so.1.18.0` — the bundled 1.21.x is
+> never resolved. GGUF models (Ornith-1.0-35B, gemma-4-12b) load and serve
+> with no crash. Keep this repo for the post-mortem docs; do not install.
+
 A small, defensive workaround for a vendor-side bug: Unsloth Studio's bundled
 `llama.cpp` prebuilt ships a `libhsa-runtime64.so.1` (version 1.21.x) that
 **segfaults on AMD RDNA 3 (gfx110X) GPUs running system ROCm 1.18.x** when
